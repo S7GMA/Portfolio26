@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Gonzalez III — Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --plum-deep:#150810;
+  --plum:#1c0c17;
+  --wine:#2c0f1f;
+  --wine-hi:#3a1428;
+  --velvet:#C47FA0;
+  --velvet-deep:#6B2D82;
+  --gold:#CDA25C;
+  --gold-bright:#E9CA8E;
+  --cream:#F4E9EA;
+  --text:#F4E9EA;
+  --text2:rgba(244,233,234,.62);
+  --text3:rgba(244,233,234,.34);
+  --hairline:rgba(205,162,92,.28);
+  --hairline-hi:rgba(205,162,92,.55);
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--plum-deep);color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+@media (pointer:fine){ body{cursor:none} }
+h1,h2,h3,.brand,.serif{font-family:'Fraunces',serif}
+em{font-style:italic;font-family:'Fraunces',serif}
+::selection{background:rgba(205,162,92,.32);color:#fff}
+a{color:inherit}
+
+/* ═══ CUSTOM CURSOR ═══ */
+#cursor-dot,#cursor-ring{
+  position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+  border-radius:50%;transform:translate(-50%,-50%);
+}
+#cursor-dot{width:5px;height:5px;background:var(--gold-bright)}
+#cursor-ring{
+  width:34px;height:34px;border:1px solid var(--hairline-hi);
+  transition:width .25s,height .25s,border-color .25s,background .25s;
+}
+#cursor-ring.hover{width:64px;height:64px;background:rgba(205,162,92,.08);border-color:var(--gold-bright)}
+@media (pointer:coarse){ #cursor-dot,#cursor-ring{display:none} }
+
+/* ═══ GRAIN OVERLAY ═══ */
+#grain{
+  position:fixed;inset:0;z-index:400;pointer-events:none;
+  opacity:.05;mix-blend-mode:overlay;
+}
+
+/* ═══ BACKGROUND ═══ */
+.bg-gradient{
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse 70% 50% at 18% 6%, rgba(107,45,130,.30) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 48% at 90% 14%, rgba(205,162,92,.10) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 55% at 12% 88%, rgba(196,127,160,.16) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 85% 92%, rgba(107,45,130,.22) 0%, transparent 55%),
+    linear-gradient(165deg, var(--plum-deep) 0%, var(--plum) 45%, var(--wine) 100%);
+}
+canvas#motes{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+#spotlight{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle 420px at var(--sx,50%) var(--sy,30%), rgba(205,162,92,.07), transparent 70%);
+}
+
+/* ═══ NAV ═══ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px clamp(20px,5vw,64px);
+  background:transparent;border-bottom:1px solid transparent;
+  transition:border-color .4s,background .4s,padding .4s;
+}
+.nav.scrolled{
+  border-bottom-color:var(--hairline);background:rgba(21,8,16,.78);
+  backdrop-filter:blur(10px);padding-top:14px;padding-bottom:14px;
+}
+.brand{font-size:19px;font-weight:500;letter-spacing:.3px;font-style:italic}
+.brand span{font-style:normal;color:var(--gold-bright);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;display:block;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px)}
+.nav-links a{
+  color:var(--text2);text-decoration:none;font-size:12.5px;font-weight:500;
+  letter-spacing:.6px;text-transform:uppercase;position:relative;padding-bottom:4px;
+}
+.nav-links a:not(.nav-cta)::after{
+  content:'';position:absolute;left:0;right:100%;bottom:0;height:1px;
+  background:var(--gold-bright);transition:right .3s cubic-bezier(.16,.8,.3,1);
+}
+.nav-links a:not(.nav-cta):hover::after{right:0}
+.nav-links a:not(.nav-cta):hover{color:var(--cream)}
+.nav-cta{
+  padding:9px 18px;border-radius:2px;font-size:11.5px;font-weight:600;letter-spacing:.8px;
+  border:1px solid var(--hairline-hi);text-decoration:none;text-transform:uppercase;
+  transition:background .25s,color .25s;
+}
+.nav-cta:hover{background:var(--gold-bright);color:var(--plum-deep)}
+@media (max-width:760px){ .nav-links a:not(.nav-cta){display:none} }
+
+/* ═══ SECTION SHELL ═══ */
+section{position:relative;max-width:1080px;margin:0 auto;padding:110px clamp(20px,5vw,40px) 60px}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;
+  color:var(--gold-bright);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:16px;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--gold-bright)}
+.section-title{font-size:clamp(28px,4.2vw,44px);font-weight:500;line-height:1.15;margin-bottom:18px}
+.section-sub{color:var(--text2);font-size:15.5px;line-height:1.75;max-width:600px}
+
+/* ═══ FABRIC-FOLD DIVIDER ═══ */
+.fold{width:100%;height:64px;display:block;margin-top:-1px}
+.fold path{fill:var(--plum)}
+.fold.alt path{fill:var(--wine)}
+
+/* ═══ REVEAL ═══ */
+[data-reveal]{opacity:0;filter:blur(6px);transition:opacity 1s cubic-bezier(.16,.8,.3,1),transform 1s cubic-bezier(.16,.8,.3,1),filter 1s cubic-bezier(.16,.8,.3,1);will-change:transform,opacity,filter}
+[data-reveal="up"]{transform:translateY(60px)}
+[data-reveal="left"]{transform:translateX(-80px)}
+[data-reveal="right"]{transform:translateX(80px)}
+[data-reveal].revealed{opacity:1;transform:translate(0,0);filter:blur(0)}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-top:90px;position:relative}
+.hero-inner{max-width:800px}
+.hero h1{font-size:clamp(42px,7.2vw,80px);font-weight:500;line-height:1.05;letter-spacing:-.5px}
+.hero h1 em{color:var(--gold-bright);font-weight:500}
+.hero-swash{width:120px;height:14px;margin:20px 0 26px;opacity:.85}
+.hero-sub{font-size:clamp(15px,1.8vw,18px);color:var(--text2);max-width:560px;line-height:1.75;font-weight:300}
+.hero-sub strong{color:var(--cream);font-weight:500}
+.hero-ctas{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap}
+
+.btn{
+  padding:14px 28px;font-size:12.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  text-decoration:none;display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:none;
+  border-radius:2px;position:relative;overflow:hidden;transition:transform .2s;
+}
+.btn-primary{background:linear-gradient(120deg,var(--gold),var(--gold-bright));color:var(--plum-deep)}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .6s ease;
+}
+.btn-primary:hover::after{transform:translateX(120%)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--hairline-hi)}
+.btn-ghost:hover{background:rgba(205,162,92,.08);border-color:var(--gold-bright)}
+
+.scroll-cue{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:var(--text3);font-size:10.5px;font-family:'JetBrains Mono',monospace;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.scroll-cue-line{width:1px;height:38px;background:linear-gradient(var(--gold-bright),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%{opacity:0;transform:scaleY(0)}30%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1) translateY(6px)}}
+
+/* ═══ VELVET CARD (replaces generic glassmorphism) ═══ */
+.vcard{
+  position:relative;background:linear-gradient(155deg,var(--wine-hi) 0%,var(--wine) 100%);
+  border:1px solid var(--hairline);border-radius:6px;overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+.vcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--hairline-hi),transparent);
+}
+.vcard::after{
+  content:'';position:absolute;top:-50%;left:-60%;width:60%;height:220%;
+  background:linear-gradient(75deg,transparent,rgba(233,202,142,.06),transparent);
+  transform:rotate(20deg) translateX(-40%);transition:transform .9s ease;pointer-events:none;
+}
+.vcard:hover::after{transform:rotate(20deg) translateX(220%)}
+.vcard:hover{border-color:var(--hairline-hi)}
+
+/* ═══ ABOUT ═══ */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;margin-top:48px}
+@media (max-width:800px){.about-grid{grid-template-columns:1fr}}
+.about-card{padding:36px}
+.about-bio{font-size:15.5px;line-height:1.85;color:var(--text2);font-weight:300}
+.about-bio strong{color:var(--cream);font-weight:500}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat-card{padding:22px}
+.stat-num{font-family:'Fraunces',serif;font-size:30px;font-weight:500;color:var(--gold-bright)}
+.stat-lbl{font-size:12px;color:var(--text2);margin-top:5px;line-height:1.4}
+
+.skill-block{margin-top:46px}
+.skill-group{margin-bottom:24px}
+.skill-group-label{
+  font-size:11px;font-weight:600;color:var(--gold-bright);text-transform:uppercase;
+  letter-spacing:1.6px;margin-bottom:12px;font-family:'JetBrains Mono',monospace;
+}
+.skill-chips{display:flex;flex-wrap:wrap;gap:10px}
+.skill-chip{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:2px;
+  font-size:12.5px;font-weight:400;color:var(--text);background:rgba(255,255,255,.02);
+  border:1px solid var(--hairline);font-family:'JetBrains Mono',monospace;
+  transition:border-color .25s,background .25s;
+}
+.skill-chip:hover{border-color:var(--hairline-hi);background:rgba(205,162,92,.06)}
+.skill-chip .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+/* ═══ PROJECTS ═══ */
+.proj-list{display:flex;flex-direction:column;gap:1px;margin-top:48px;border:1px solid var(--hairline);border-radius:6px;overflow:hidden}
+.proj-card{
+  display:grid;grid-template-columns:64px 1fr auto;align-items:start;gap:26px;
+  padding:32px;border-radius:0;border:none;border-bottom:1px solid var(--hairline);
+  box-shadow:none;background:var(--wine);
+}
+.proj-list .vcard:last-child{border-bottom:none}
+@media (max-width:720px){.proj-card{grid-template-columns:48px 1fr}}
+.proj-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3);align-self:start;padding-top:4px}
+.proj-title{font-size:19px;font-weight:500;color:var(--cream);margin-bottom:6px;font-family:'Fraunces',serif}
+.proj-stack{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold-bright);margin-bottom:12px;letter-spacing:.3px}
+.proj-desc{font-size:14px;line-height:1.7;color:var(--text2);max-width:620px;font-weight:300}
+.proj-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.proj-tag{font-size:10px;font-weight:500;padding:4px 10px;border-radius:2px;font-family:'JetBrains Mono',monospace;letter-spacing:.4px;border:1px solid var(--hairline)}
+@media (max-width:720px){.proj-desc,.proj-tags{grid-column:1 / -1}}
+.proj-arrow{align-self:center;color:var(--text3);font-size:20px;transition:transform .25s,color .25s}
+.proj-card:hover .proj-arrow{transform:translateX(6px);color:var(--gold-bright)}
+
+/* ═══ IDE CTA STRIP ═══ */
+.ide-strip{margin-top:56px;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.ide-strip-txt{font-size:14px;color:var(--text2);max-width:460px;line-height:1.65;font-weight:300}
+.ide-strip-txt strong{color:var(--cream);font-family:'Fraunces',serif;font-weight:500}
+
+/* ═══ CONTACT ═══ */
+.contact-card{padding:56px 44px;text-align:center;margin-top:40px}
+.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+
+footer{
+  text-align:center;padding:40px 20px 70px;color:var(--text3);font-size:11px;
+  font-family:'JetBrains Mono',monospace;letter-spacing:.4px;
+}
+footer a{text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--gold-bright)}
+</style>
+</head>
+<body>
+
+<div id="cursor-ring"></div>
+<div id="cursor-dot"></div>
+<canvas id="grain"></canvas>
+
+<div class="bg-gradient"></div>
+<canvas id="motes"></canvas>
+<div id="spotlight"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="brand">DannyBoy Studios<span>Full Stack Developer &amp; Founder</span></div>
+  <div class="nav-links">
+    <a href="#about" class="magnetic">About</a>
+    <a href="#projects" class="magnetic">Work</a>
+    <a href="#contact" class="magnetic">Contact</a>
+    <a href="#contact" class="nav-cta magnetic">Get in Touch</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Daniel Gonzalez III -<br>building products <em>end&#8209;to&#8209;end,</em><br>alone, on a deadline.</h1>
+    <svg class="hero-swash" viewBox="0 0 120 14" fill="none">
+      <path d="M2 10C22 2 38 2 50 8C64 14 78 2 92 6C102 9 110 5 118 3" stroke="#E9CA8E" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <p class="hero-sub">I scope the problem, design the data model, write the backend, build the UI, and fix my own bugs in production. Currently shipping <strong>Velvet</strong>, a consent-first React Native social platform, solo.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary magnetic">View the Work</a>
+      <a href="#contact" class="btn btn-ghost magnetic">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="scroll-cue-line"></div></div>
+</section>
+
+<svg class="fold" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0,32 C240,58 480,4 720,30 C960,56 1200,4 1440,32 L1440,64 L0,64 Z"/></svg>
+
+<!-- ABOUT -->
+<section id="about">
+  <div data-reveal="up">
+    <div class="eyebrow">About</div>
+    <h2 class="section-title">Full-stack developer,<br>product owner, and founder.</h2>
+    <p class="section-sub">Finishing a Computer Science degree at SNHU with a near-perfect GPA — graduating November 1st — while building production apps under my own studio, DannyBoy Studios.</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="vcard about-card" data-reveal="left">
+      <p class="about-bio">I build things — games, apps, sites, software. Doesn't matter which. I wanted to be a graphic designer for games, then a game dev, then realized the label never mattered: I just want to make things, and I want them to look like nothing else out there. Every few years the industry standardizes on one look — skeuomorphism, then flat, then glassmorphism — and everyone ships the same thing in different colors. I'm building toward whatever comes after it.</p>
+      <p class="about-bio" style="margin-top:18px">That shows up in how I work, too. I don't wait for a team to hand me tickets — on every project below, I've owned the whole lifecycle: architecture decisions, database schema, RLS policies, UI systems, and the production bugs that show up after launch. My background spans <strong>Python, C#, C++, Java, JavaScript, TypeScript, Kotlin, and Dart</strong> — I pick the right tool per platform instead of forcing one stack everywhere, and a game-dev-influenced eye for motion and feel (built from shipping a 2D beat-em-up from scratch) carries through everything I ship.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="vcard stat-card" data-reveal="right">
+        <div class="stat-num">5</div>
+        <div class="stat-lbl">Shipped / in-flight products</div>
+      </div>
+      <div class="vcard stat-card" data-reveal="right" style="transition-delay:.08s">
+        <div class="stat-num">8+</div>
+        <div class="stat-lbl">Languages worked in production</div>
+      </div>
+      <div class="vcard stat-card" data-reveal="right" style="transition-delay:.16s">
+        <div class="stat-num">1</div>
+        <div class="stat-lbl">Engineer per project — solo builds</div>
+      </div>
+      <div class="vcard stat-card" data-reveal="right" style="transition-delay:.24s">
+        <div class="stat-num">25+</div>
+        <div class="stat-lbl">Iterations shipped on Velvet alone</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-block">
+    <div class="skill-group" data-reveal="up">
+      <div class="skill-group-label">Mobile</div>
+      <div class="skill-chips">
+        <span class="skill-chip"><span class="dot" style="background:var(--velvet)"></span>React Native</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--velvet)"></span>Expo (SDK 56, New Architecture)</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--velvet)"></span>Kotlin / Jetpack Compose</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--velvet)"></span>Flutter / Dart</span>
+      </div>
+    </div>
+    <div class="skill-group" data-reveal="up" style="transition-delay:.06s">
+      <div class="skill-group-label">Web &amp; Frontend</div>
+      <div class="skill-chips">
+        <span class="skill-chip"><span class="dot" style="background:var(--gold-bright)"></span>React</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold-bright)"></span>TypeScript</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold-bright)"></span>Tailwind CSS</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold-bright)"></span>Zustand</span>
+      </div>
+    </div>
+    <div class="skill-group" data-reveal="up" style="transition-delay:.12s">
+      <div class="skill-group-label">Backend &amp; Data</div>
+      <div class="skill-chips">
+        <span class="skill-chip"><span class="dot" style="background:var(--velvet-deep)"></span>Supabase (Postgres, RLS, Realtime)</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--velvet-deep)"></span>Firebase / Firestore</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--velvet-deep)"></span>Python / Pandas</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--velvet-deep)"></span>C++ / Data Structures</span>
+      </div>
+    </div>
+    <div class="skill-group" data-reveal="up" style="transition-delay:.18s">
+      <div class="skill-group-label">Additional Skills</div>
+      <div class="skill-chips">
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>Java</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>JavaScript</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>C#</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>SQL</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>Node.js</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>Git</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>Figma</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>WordPress</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>Shopify</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>Stripe</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>Photoshop</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>Cinema 4D</span>
+        <span class="skill-chip"><span class="dot" style="background:var(--gold)"></span>FL Studio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="fold alt" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0,34 C240,6 480,60 720,32 C960,4 1200,60 1440,30 L1440,64 L0,64 Z"/></svg>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div data-reveal="up">
+    <div class="eyebrow">Selected Work</div>
+    <h2 class="section-title">Five products, five different stacks.</h2>
+    <p class="section-sub">Each one solo-built end to end — schema through shipped app.</p>
+  </div>
+
+  <div class="proj-list">
+    <div class="vcard proj-card" data-reveal="left">
+      <div class="proj-num">01</div>
+      <div>
+        <div class="proj-title">Velvet</div>
+        <div class="proj-stack">REACT NATIVE · EXPO · SUPABASE (POSTGRES / RLS / REALTIME)</div>
+        <div class="proj-desc">Consent-first social platform with a custom consent/blur system, dual-identity "Second Face" mode switching, creator monetization (tips, subscriptions, service menus), and row-level-security-gated content — architected and built solo across 25+ engineering iterations.</div>
+        <div class="proj-tags">
+          <span class="proj-tag" style="color:var(--velvet);border-color:rgba(196,127,160,.4)">React Native</span>
+          <span class="proj-tag" style="color:var(--velvet);border-color:rgba(196,127,160,.4)">Supabase RLS</span>
+          <span class="proj-tag" style="color:var(--velvet);border-color:rgba(196,127,160,.4)">Realtime</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="vcard proj-card" data-reveal="right">
+      <div class="proj-num">02</div>
+      <div>
+        <div class="proj-title">StudyBuddy</div>
+        <div class="proj-stack">KOTLIN · JETPACK COMPOSE · HILT</div>
+        <div class="proj-desc">Android study app that orchestrates GPT-4o, Claude, and Gemini in parallel to generate flashcards and quizzes from uploaded documents — multi-model routing, not a single-API wrapper.</div>
+        <div class="proj-tags">
+          <span class="proj-tag" style="color:#8FB4EE;border-color:rgba(91,156,246,.4)">Kotlin</span>
+          <span class="proj-tag" style="color:#8FB4EE;border-color:rgba(91,156,246,.4)">Jetpack Compose</span>
+          <span class="proj-tag" style="color:#8FB4EE;border-color:rgba(91,156,246,.4)">Multi-model AI</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="vcard proj-card" data-reveal="left">
+      <div class="proj-num">03</div>
+      <div>
+        <div class="proj-title">Happier</div>
+        <div class="proj-stack">FLUTTER · FIREBASE</div>
+        <div class="proj-desc">Habit tracker shipped to v1: SQLite persistence, proof-based habit scoring, streak/badge system, and Firebase Auth + Firestore sync across devices.</div>
+        <div class="proj-tags">
+          <span class="proj-tag" style="color:var(--gold-bright);border-color:rgba(233,202,142,.4)">Flutter</span>
+          <span class="proj-tag" style="color:var(--gold-bright);border-color:rgba(233,202,142,.4)">Firebase</span>
+          <span class="proj-tag" style="color:var(--gold-bright);border-color:rgba(233,202,142,.4)">SQLite</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="vcard proj-card" data-reveal="right">
+      <div class="proj-num">04</div>
+      <div>
+        <div class="proj-title">Danny Boy SC</div>
+        <div class="proj-stack">PYTHON · PYGAME</div>
+        <div class="proj-desc">2D side-scrolling beat-em-up with pixel-mask collision, sprite animation locking, and a full save system — built from scratch, no engine.</div>
+        <div class="proj-tags">
+          <span class="proj-tag" style="color:#C79EFF;border-color:rgba(199,158,255,.4)">Python</span>
+          <span class="proj-tag" style="color:#C79EFF;border-color:rgba(199,158,255,.4)">Pygame</span>
+          <span class="proj-tag" style="color:#C79EFF;border-color:rgba(199,158,255,.4)">No engine</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <div class="vcard proj-card" data-reveal="left">
+      <div class="proj-num">05</div>
+      <div>
+        <div class="proj-title">Ivy Data</div>
+        <div class="proj-stack">PYTHON · CUSTOMTKINTER · PANDAS</div>
+        <div class="proj-desc">Desktop BI tool that connects to Shopify, Stripe, and raw CSV/Excel exports, auto-detects date/revenue columns, and renders trend charts with an embedded AI assistant.</div>
+        <div class="proj-tags">
+          <span class="proj-tag" style="color:#7CB2EE;border-color:rgba(94,166,240,.4)">Python</span>
+          <span class="proj-tag" style="color:#7CB2EE;border-color:rgba(94,166,240,.4)">Pandas</span>
+          <span class="proj-tag" style="color:#7CB2EE;border-color:rgba(94,166,240,.4)">Desktop .exe</span>
+        </div>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+  </div>
+
+  <div class="vcard ide-strip" data-reveal="up">
+    <div class="ide-strip-txt"><strong>Prefer a hands-on tour?</strong> There's an interactive, JetBrains IDE version of this portfolio where you can open each project as a file and run a live preview.</div>
+    <a href="ide.html" class="btn btn-ghost magnetic">Launch Interactive IDE →</a>
+  </div>
+</section>
+
+<svg class="fold" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0,32 C240,58 480,4 720,30 C960,56 1200,4 1440,32 L1440,64 L0,64 Z"/></svg>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="vcard contact-card" data-reveal="up">
+    <div class="eyebrow" style="justify-content:center">Get in Touch</div>
+    <h2 class="section-title">Let's build something.</h2>
+    <p class="section-sub" style="margin:0 auto">Open to fullstack and mobile engineering roles, freelance builds, and interesting technical problems.</p>
+    <div class="contact-links">
+      <a href="mailto:s7gma@live.com" class="btn btn-primary magnetic">Email Me</a>
+      <a href="DanielG2026.pdf" download class="btn btn-ghost magnetic">Resume</a>
+      <a href="https://www.linkedin.com/in/dgonzaleziii/" target="_blank" rel="noopener" class="btn btn-ghost magnetic">LinkedIn</a>
+      <a href="https://github.com/S7GMA" target="_blank" rel="noopener" class="btn btn-ghost magnetic">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Daniel Gonzalez III | Stay Golden Ponyboy</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// ═══ NAV SCROLL STATE ═══
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive:true });
+
+// ═══ CUSTOM CURSOR (dot + lagging ring, magnetic on interactive els) ═══
+(function cursor(){
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  if (matchMedia('(pointer:coarse)').matches) return;
+
+  let mx=0,my=0,rx=0,ry=0;
+  window.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx+'px'; dot.style.top = my+'px';
+    document.documentElement.style.setProperty('--sx', mx+'px');
+    document.documentElement.style.setProperty('--sy', my+'px');
+  }, { passive:true });
+
+  function loop(){
+    rx += (mx-rx)*0.16; ry += (my-ry)*0.16;
+    ring.style.left = rx+'px'; ring.style.top = ry+'px';
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  document.querySelectorAll('a,button,.vcard').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+  });
+})();
+
+// ═══ MAGNETIC BUTTONS ═══
+document.querySelectorAll('.magnetic').forEach(el => {
+  el.addEventListener('mousemove', (e) => {
+    const r = el.getBoundingClientRect();
+    const relX = e.clientX - (r.left + r.width/2);
+    const relY = e.clientY - (r.top + r.height/2);
+    el.style.transform = `translate(${relX*0.18}px, ${relY*0.28}px)`;
+  });
+  el.addEventListener('mouseleave', () => { el.style.transform = 'translate(0,0)'; });
+});
+
+// ═══ SCROLL REVEAL ═══
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('revealed');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+// ═══ GRAIN TEXTURE (generated once, tiled) ═══
+(function grain(){
+  const canvas = document.getElementById('grain');
+  const ctx = canvas.getContext('2d');
+  function size(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const imgData = ctx.createImageData(canvas.width, canvas.height);
+    const buf = imgData.data;
+    for (let i=0; i<buf.length; i+=4){
+      const v = Math.random()*255;
+      buf[i]=v; buf[i+1]=v; buf[i+2]=v; buf[i+3]=18;
+    }
+    ctx.putImageData(imgData,0,0);
+  }
+  size();
+  window.addEventListener('resize', size, { passive:true });
+})();
+
+// ═══ FLOATING GOLD MOTES (bokeh-style, blurred, cinematic drift) ═══
+(function motes(){
+  const canvas = document.getElementById('motes');
+  const ctx = canvas.getContext('2d');
+  let w,h,dpr,arr=[];
+  const COLORS = ['205,162,92','196,127,160','107,45,130','233,202,142'];
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w*dpr; canvas.height = h*dpr;
+    canvas.style.width = w+'px'; canvas.style.height = h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function make(){
+    return {
+      x: Math.random()*w, y: Math.random()*h + h*0.2,
+      r: 1 + Math.random()*3.4,
+      speed: 0.06 + Math.random()*0.22,
+      sway: Math.random()*0.5, swaySeed: Math.random()*Math.PI*2,
+      color: COLORS[Math.floor(Math.random()*COLORS.length)],
+      alpha: 0.08 + Math.random()*0.22,
+    };
+  }
+  function init(){
+    resize();
+    const count = Math.min(50, Math.floor((w*h)/26000));
+    arr = Array.from({length:count}, make);
+  }
+  let scrollY=0;
+  window.addEventListener('scroll', ()=>{ scrollY = window.scrollY; }, { passive:true });
+
+  function tick(){
+    ctx.clearRect(0,0,w,h);
+    const parallax = scrollY*0.05;
+    arr.forEach(p=>{
+      p.y -= p.speed;
+      p.swaySeed += 0.004;
+      if (p.y < -12){ p.y = h+12; p.x = Math.random()*w; }
+      const dx = p.x + Math.sin(p.swaySeed)*p.sway*22;
+      const dy = (p.y+parallax) % (h+40);
+      ctx.beginPath();
+      ctx.filter = 'blur(1px)';
+      ctx.arc(dx,dy,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize', resize, { passive:true });
+  init(); tick();
+})();
+</script>
+</body>
+</html>
