@@ -652,7 +652,22 @@ html,body{height:100%;background:#0a0812;color:var(--text);font-family:'Inter',s
 .help-close:hover{background:var(--hover);color:var(--text)}
 .help-close svg{width:13px;height:13px}
 .help-body{padding:6px 16px 16px;overflow-y:auto;flex:1}
-.help-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.help-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer;border-radius:6px;transition:background .15s}
+.help-row:hover{background:var(--hover)}
+.help-row:hover .help-txt-title{color:var(--accent)}
+
+/* ─── Spotlight highlight, triggered from the Help modal ─── */
+.tour-highlight{
+  position:relative;z-index:250;
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+  animation:tourPulse 1s ease-in-out 3;
+}
+@keyframes tourPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(88,166,255,.55)}
+  50%{box-shadow:0 0 0 6px rgba(88,166,255,0)}
+}
 .help-row:last-child{border-bottom:none}
 .help-ico{
   width:30px;height:30px;border-radius:7px;flex-shrink:0;
@@ -1899,7 +1914,7 @@ html,body{height:100%;background:#0a0812;color:var(--text);font-family:'Inter',s
   </div>
 
   <!-- SIDEBAR -->
-  <div class="sidebar">
+  <div class="sidebar" id="sidebarPanel">
     <div class="sb-head">
       <span class="sb-title">Explorer</span>
       <div class="sb-acts">
@@ -2178,9 +2193,13 @@ html,body{height:100%;background:#0a0812;color:var(--text);font-family:'Inter',s
         <!-- RENDERED MARKDOWN PREVIEW (README only) -->
         <div class="md-preview" id="mdPreview">
           <h1>👨‍💻 Daniel Gonzalez III</h1>
-          <div class="md-tagline">Full-Stack &amp; Mobile Dev - building products end-to-end, solo, on a deadline.</div>
+          <div class="md-tagline">Transforming my thoughts into visuals.</div>
 
-          <p>I build production software solo, from schema to shipped app — currently developing <strong>Velvet</strong>, a React Native/Expo social platform with a custom consent-and-identity system, while finishing a CS degree at SNHU. I don't wait for a team to hand me tickets; I scope the problem, design the data model, write the backend, build the UI, and fix my own bugs in production. That's the whole job, and I've been doing it on every project below.</p>
+          <p>I understand problems, break them down, design the data model, write the backend, build the UI, and fix my own bugs in production. I can <strong>see</strong> things others don't.</p>
+
+          <p>I create whatever comes to mind. Games, apps, sites, software. Doesn't matter. I wanted to be a cartoonist at first. After that I wanted to be a graphic designer, then a game dev, then realized the label never mattered: I just want to make things, and I want them to look like nothing else out there. Every few years the industry standardizes on ONE look which I called the current "meta". Skeuomorphism, then flat, and now glassmorphism. Everyone ships the same default in different colors. One day I'll create the new meta.</p>
+
+          <p>That shows up in how I work, too. On every project below, I've owned the whole lifecycle: architecture decisions, database schema, RLS policies, UI systems, and the production bugs that show up. My background spans <strong>Python, C#, C++, Java, JavaScript, TypeScript, Kotlin, Dart and more.</strong> I pick the right tool per platform instead of forcing one stack everywhere. I let the idea talk to me.</p>
 
           <h2>Tech Stack</h2>
           <div class="skill-group">
@@ -2216,31 +2235,37 @@ html,body{height:100%;background:#0a0812;color:var(--text);font-family:'Inter',s
           <div class="proj-card" onclick="switchToTab('velvet')">
             <div class="proj-card-title">🩷 Velvet</div>
             <div class="proj-card-stack">React Native · Expo · Supabase (Postgres/RLS/Realtime)</div>
-            <div class="proj-card-desc">Adult social platform with a custom consent/blur system, dual-identity "Second Face" mode switching, creator monetization (tips, subscriptions, service menus), and row-level-security-gated content — architected and built solo across 25+ engineering iterations.</div>
+            <div class="proj-card-desc">Some users are tired of being suspended or limited for being themselves. Some create "burner accounts" to express themselves freely. Velvet is a social platform for Adults, building since mid 2025. Consent and blur controls, a Second Face toggle that swaps your whole identity, tipping and subscriptions, Postgres RLS locking down who sees what. Be comfortable here, be yourself.</div>
           </div>
 
           <div class="proj-card" onclick="switchToTab('studybuddy')">
             <div class="proj-card-title">📚 StudyBuddy</div>
             <div class="proj-card-stack">Kotlin · Jetpack Compose · Hilt</div>
-            <div class="proj-card-desc">Android study app that orchestrates GPT-4o, Claude, and Gemini in parallel to generate flashcards and quizzes from uploaded documents — multi-model routing, not a single-API wrapper.</div>
+            <div class="proj-card-desc">Mobile app that runs 3 AI's in parallel on your notes to spit out flashcards and quizzes to help you prepare. Actual routing across three models, not a wrapper around one.</div>
           </div>
 
           <div class="proj-card" onclick="switchToTab('happier')">
             <div class="proj-card-title">🌱 Happier</div>
             <div class="proj-card-stack">Flutter · Firebase</div>
-            <div class="proj-card-desc">Habit tracker shipped to v1: SQLite persistence, proof-based habit scoring, streak/badge system, and Firebase Auth + Firestore sync across devices.</div>
+            <div class="proj-card-desc">Habit tracker built off of research of what actually improves mood. Green/yellow/red scoring instead of pass/fail, notifications that actually talk back, streak badges, synced across devices on Firebase.</div>
           </div>
 
           <div class="proj-card" onclick="switchToTab('dannyboy')">
             <div class="proj-card-title">🎮 Danny Boy SC</div>
             <div class="proj-card-stack">Python · Pygame</div>
-            <div class="proj-card-desc">2D side-scrolling beat-em-up with pixel-mask collision, sprite animation locking, and a full save system — built from scratch, no engine.</div>
+            <div class="proj-card-desc">2D side scrolling beat em up! Think of GameBoy. Mario + Pokemon? YES! Pixel mask collision, sprite animation locking, and a full save system. Built from scratch, no engine.</div>
           </div>
 
           <div class="proj-card" onclick="switchToTab('ivy')">
             <div class="proj-card-title">📊 Ivy Data</div>
             <div class="proj-card-stack">Python · CustomTkinter · Pandas</div>
             <div class="proj-card-desc">Desktop BI tool that connects to Shopify, Stripe, and raw CSV/Excel exports, auto-detects date/revenue columns, and renders trend charts with an embedded AI assistant.</div>
+          </div>
+
+          <div class="proj-card" onclick="switchToTab('podstudio')">
+            <div class="proj-card-title">🖨️ POD Studio</div>
+            <div class="proj-card-stack">Flutter · Dart · Provider (State Mgmt)</div>
+            <div class="proj-card-desc">Desktop Printify helper. Tired of uploading designs one by one, adding to products one design at a time, and then publishing? Say less. - Bulk photo editing paired with automated product creation, so a whole product batch goes from raw images to listed Printify products in one pass instead of one by one uploads.</div>
           </div>
 
           <div class="cta-strip">
@@ -2253,7 +2278,7 @@ html,body{height:100%;background:#0a0812;color:var(--text);font-family:'Inter',s
 
         <!-- BOTTOM PANEL -->
         <div class="resize-y" id="resizeTerminal" title="Drag to resize"></div>
-        <div class="bottom">
+        <div class="bottom" id="bottomPanel">
           <div class="panel-tabs">
             <div class="pt on">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 10l2 2-2 2M13 14h3"/></svg>
@@ -2658,35 +2683,35 @@ html,body{height:100%;background:#0a0812;color:var(--text);font-family:'Inter',s
       </div>
     </div>
     <div class="help-body">
-      <div class="help-row">
+      <div class="help-row" data-target="#sidebarPanel">
         <div class="help-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h18v18H3z" stroke-width="1.5"/><path d="M3 9h18" stroke-width="1.5"/><path d="M9 3v6" stroke-width="1.5"/></svg></div>
         <div>
           <div class="help-txt-title">Explorer, on the left</div>
           <div class="help-txt-desc">Each folder is a real project. Click a file to open it as a case study — architecture notes, decisions, and code excerpts, not lorem ipsum.</div>
         </div>
       </div>
-      <div class="help-row">
+      <div class="help-row" data-target="#jbProjectsDD">
         <div class="help-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
         <div>
           <div class="help-txt-title">Projects dropdown, top left</div>
           <div class="help-txt-desc">Fastest way to jump between Velvet, StudyBuddy, Happier, Danny Boy SC, and Ivy Data without digging through folders.</div>
         </div>
       </div>
-      <div class="help-row">
+      <div class="help-row" data-target="#jbPlayBtn">
         <div class="help-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
         <div>
           <div class="help-txt-title">Run, top right</div>
           <div class="help-txt-desc">Press <kbd>▶ Run</kbd> to boot a live, interactive preview of the selected project in the simulator on the right. It's a working mini-demo, not a screenshot.</div>
         </div>
       </div>
-      <div class="help-row">
+      <div class="help-row" data-target="#tabbar,#bottomPanel">
         <div class="help-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 10l2 2-2 2M13 14h3"/></svg></div>
         <div>
           <div class="help-txt-title">Tabs &amp; Terminal, bottom</div>
           <div class="help-txt-desc">Open files stack up as tabs like a real editor, and the terminal panel shows the build/deploy story behind each project.</div>
         </div>
       </div>
-      <div class="help-row">
+      <div class="help-row" data-target="#resizeSidebar,#resizeTerminal,#resizePhone">
         <div class="help-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v18M16 3v18"/></svg></div>
         <div>
           <div class="help-txt-title">Everything is resizable</div>
@@ -2711,9 +2736,6 @@ const sp = (cls,t) => `<span class="${cls}">${H(t)}</span>`;
 
 // ═══════════════════════════════════════════════════════
 // LIGHTWEIGHT SYNTAX TOKENIZER
-// Auto-highlights raw source text (no hand-tagged spans needed).
-// Used for the real per-project code files below; the README's
-// hand-authored markdown-style `lines` keep working unchanged.
 // ═══════════════════════════════════════════════════════
 const LANG_RULES = {
   ts: {
@@ -2862,21 +2884,30 @@ const files = {
       [[sp('cm','# 👨‍💻 About Me')]],
       [[]],
       [[sp('str','> Full Stack Developer')]],
+      [[sp('var','  ')]],
       [[]],
-      [[sp('str','I build things — games, apps, sites, software. Doesn\u2019t matter')]],
-      [[sp('str','which. I wanted to be a graphic designer for games, then a')]],
-      [[sp('str','game dev, then realized the label never mattered — I just')]],
-      [[sp('str','want to make things.')]],
+      [[sp('str','I\u2019m Daniel Gonzalez III. Late start to coding, but')]],
+      [[sp('str','I create whatever comes to mind. Games, apps, sites, software.')]],
+      [[sp('str','Doesn\'t matter. I wanted to be a cartoonist at first.')]],
+      [[sp('str','After that I wanted to be a graphic designer,')]],
+      [[sp('str','then a game dev, then realized the label never mattered.')]],
       [[]],
-      [[sp('str','What matters is that it looks like nothing else. Every few')]],
-      [[sp('str','years the industry standardizes on one look — skeuomorphism,')]],
-      [[sp('str','then flat, then glassmorphism — and everyone builds the same')]],
-      [[sp('str','thing in different colors. I\u2019m building toward whatever')]],
-      [[sp('str','comes after it.')]],
+      [[sp('var','  ')]],
+      [[sp('str','I just want to make things, and I want them to look like nothing else out there.')]],
+      [[sp('str','Every few years the industry standardizes on ONE look which I called the current "meta".')]],
+      [[sp('str','Skeuomorphism, then flat, and now glassmorphism.')]],
+      [[sp('str','Everyone ships the same default in different colors.')]],
+      [[sp('str','One day I\'ll create the new meta.')]],
       [[]],
-      [[sp('str','I\u2019m Daniel Gonzalez III. Late start, near-perfect GPA,')]],
-      [[sp('str','graduating November 1st — and I\u2019ve been shipping production')]],
-      [[sp('str','software the whole way through.')]],
+      [[sp('var','  ')]],
+      [[]],
+      [[sp('str','On every project below, I\'ve owned the whole lifecycle:')]],
+      [[sp('str','architecture decisions, database schema, RLS policies, UI systems,')]],
+      [[sp('str','and the production bugs that show up.')]],
+      [[sp('str','My background spans Python, C#, C++, Java, JavaScript, TypeScript, Kotlin, Dart and more.')]],
+      [[sp('str','I pick the right tool per platform instead of forcing one stack everywhere.')]],
+      [[sp('str','I let the idea talk to me.')]],
+      [[sp('var','  ')]],
       [[]],
       [[sp('cm','## 🛠 Tech Stack')]],
       [[]],
@@ -2886,12 +2917,15 @@ const files = {
       [[sp('kw','- '),sp('var','Python'),sp('pnc',' · '),sp('var','Pygame'),sp('pnc',' · '),sp('var','Pandas')]],
       [[sp('kw','- '),sp('var','Supabase'),sp('pnc',' · '),sp('var','Firebase'),sp('pnc',' · '),sp('var','Firestore')]],
       [[]],
+      [[sp('var','  ')]],
       [[sp('cm','## 📎 Additional Skills')]],
       [[]],
-      [[sp('kw','- '),sp('var','Java'),sp('pnc',' · '),sp('var','JavaScript'),sp('pnc',' · '),sp('var','C#'),sp('pnc',' · '),sp('var','SQL'),sp('pnc',' · '),sp('var','Node.js')]],
+      [[sp('kw','- '),sp('var','Java'),sp('pnc',' · '),sp('var','JavaScript'),sp('pnc',' · '),sp('var','C#'),sp('pnc',' · '),sp('var','C++ / Data Structures')]],
+      [[sp('kw','- '),sp('var','SQL'),sp('pnc',' · '),sp('var','Node.js'),sp('pnc',' · '),sp('var','Zustand')]],
       [[sp('kw','- '),sp('var','Git'),sp('pnc',' · '),sp('var','Figma'),sp('pnc',' · '),sp('var','WordPress'),sp('pnc',' · '),sp('var','Shopify'),sp('pnc',' · '),sp('var','Stripe')]],
       [[sp('kw','- '),sp('var','Photoshop'),sp('pnc',' · '),sp('var','Cinema 4D'),sp('pnc',' · '),sp('var','FL Studio')]],
       [[]],
+      [[sp('var','  ')]],
       [[sp('cm','## 🔧 Tools I Used')]],
       [[]],
       [[sp('kw','- '),sp('var','React'),sp('pnc',' — '),sp('str','component architecture & state')]],
@@ -2900,6 +2934,8 @@ const files = {
       [[sp('kw','- '),sp('var','Zustand'),sp('pnc',' — '),sp('str','global state kept simple')]],
       [[sp('kw','- '),sp('var','Lucide Icons'),sp('pnc',' — '),sp('str','consistent visual language')]],
       [[sp('kw','- '),sp('var','React-PDF'),sp('pnc',' — '),sp('str','document generation')]],
+      [[sp('var','  ')]],
+      [[]],
       [[]],
       [[sp('cm','## 💡 What I Learned')]],
       [[]],
@@ -2908,27 +2944,38 @@ const files = {
       [[sp('kw','- '),sp('str','how small interactions create delight')]],
       [[sp('kw','- '),sp('str','how frontend architecture scales beyond components')]],
       [[]],
+      [[sp('var','  ')]],
       [[sp('cm','## 📱 Projects')]],
       [[]],
       [[sp('kw','### '),sp('fn','Velvet'),sp('pnc',' — React Native + Supabase')]],
       [[sp('str','  Adult social platform with blur/consent system,')]],
       [[sp('str','  creator tipping, and community feeds.')]],
       [[]],
+      [[sp('var','  ')]],
       [[sp('kw','### '),sp('fn','Happier'),sp('pnc',' — Flutter + Firebase')]],
       [[sp('str','  Daily habit tracker with step counting, streaks,')]],
       [[sp('str','  badges, and mood-based trend analytics.')]],
       [[]],
+      [[sp('var','  ')]],
       [[sp('kw','### '),sp('fn','StudyBuddy'),sp('pnc',' — Kotlin + Jetpack Compose')]],
       [[sp('str','  AI-powered study app using GPT-4o + Claude + Gemini')]],
       [[sp('str','  to generate flashcards and quizzes from uploaded docs.')]],
       [[]],
+      [[sp('var','  ')]],
       [[sp('kw','### '),sp('fn','Danny Boy SC'),sp('pnc',' — Python + Pygame')]],
       [[sp('str','  2D side-scrolling beat-em-up with sprite animation,')]],
       [[sp('str','  map collision masks, fog, and a save system.')]],
       [[]],
+      [[sp('var','  ')]],
       [[sp('kw','### '),sp('fn','Ivy Data'),sp('pnc',' — Python + CustomTkinter')]],
       [[sp('str','  Business intelligence desktop app with Shopify,')]],
       [[sp('str','  Stripe, and CSV connectors + AI assistant.')]],
+      [[]],
+      [[sp('var','  ')]],
+      [[sp('kw','### '),sp('fn','POD Studio'),sp('pnc',' — Flutter + Provider')]],
+      [[sp('str','  Desktop Printify helper. Bulk photo editing paired')]],
+      [[sp('str','  with automated product creation \u2014 a whole batch goes')]],
+      [[sp('str','  from raw images to listed products in one pass.')]],
     ]
   },
 
@@ -3142,6 +3189,27 @@ const files = {
     tabColor:"#60a5fa",
     outline:["RevenueChart", "_load_data", "_build_chart"],
     code:"import customtkinter as ctk\nimport matplotlib\nmatplotlib.use(\"Agg\")  # for safety; switched by backend in main run\nfrom matplotlib.figure import Figure\nfrom matplotlib.backends.backend_tkagg import FigureCanvasTkAgg\nimport pandas as pd\nimport datetime as dt\nimport os\n\nclass RevenueChart(ctk.CTkFrame):\n    def __init__(self, master, **kwargs):\n        super().__init__(master, **kwargs)\n        self.grid_rowconfigure(0, weight=1)\n        self.grid_columnconfigure(0, weight=1)\n        self._build_chart()\n\n    def _load_data(self) -> pd.DataFrame:\n        if os.path.exists(\"transformed_orders.csv\"):\n            df = pd.read_csv(\"transformed_orders.csv\")\n            ts_col = None\n            for c in [\"timestamp\", \"created_at\", \"processed_at\", \"updated_at\"]:\n                if c in df.columns:\n                    ts_col = c\n                    break\n            if ts_col:\n                df[ts_col] = pd.to_datetime(df[ts_col])\n                df[\"date\"] = df[ts_col].dt.date\n                val_col = \"total_price\" if \"total_price\" in df.columns else None\n                if val_col:\n                    agg = df.groupby(\"date\")[val_col].sum().reset_index()\n                    agg.rename(columns={val_col: \"revenue\"}, inplace=True)\n                    return agg\n        # fallback\n        dates = pd.date_range(end=dt.date.today(), periods=7)\n        revenue = [1000, 1100, 950, 1400, 1600, 1300, 2100]\n        return pd.DataFrame({\"date\": dates.date, \"revenue\": revenue})\n\n    def _build_chart(self):\n        df = self._load_data()\n        fig = Figure(figsize=(5, 3), dpi=100)\n        ax = fig.add_subplot(111)\n\n        if \"date\" in df.columns and \"revenue\" in df.columns:\n            ax.plot(df[\"date\"], df[\"revenue\"], marker=\"o\")\n            ax.set_title(\"Revenue over time\")\n            ax.set_xlabel(\"Date\")\n            ax.set_ylabel(\"Revenue\")\n        else:\n            ax.text(0.5, 0.5, \"No structured data.\", ha=\"center\", va=\"center\")\n            ax.set_axis_off()\n\n        fig.tight_layout()\n        canvas = FigureCanvasTkAgg(fig, master=self)\n        canvas.draw()\n        canvas.get_tk_widget().grid(row=0, column=0, sticky=\"nsew\")\n"
+  },
+
+  podstudio: {
+    name:"bulk_upload_controller.dart", lang:"Dart", hl:"dart", bc:"projects \u203a bulk_upload_controller.dart",
+    tabColor:"#E9CA8E",
+    outline:["BulkUploadController", "queueImages", "processBatch", "retryFailed"],
+    code:"/// Drives the whole \"select a folder, get a Printify product batch\" flow.\n/// Each image gets its own status so a failure in item #40 of 200 doesn't\n/// take down the rest of the batch \u2014 it just gets flagged for retry.\nclass BulkUploadController extends ChangeNotifier {\n  BulkUploadController(this._api, this._processor);\n\n  final PrintifyApiClient _api;\n  final ImageBatchProcessor _processor;\n\n  final List<BatchItem> _items = [];\n  bool _isRunning = false;\n\n  List<BatchItem> get items => List.unmodifiable(_items);\n  bool get isRunning => _isRunning;\n  int get completedCount => _items.where((i) => i.status == BatchStatus.done).length;\n  int get failedCount => _items.where((i) => i.status == BatchStatus.failed).length;\n\n  void queueImages(List<File> files, {required String productTemplateId}) {\n    _items.addAll(files.map((f) => BatchItem(\n      sourceFile: f,\n      productTemplateId: productTemplateId,\n      status: BatchStatus.queued,\n    )));\n    notifyListeners();\n  }\n\n  Future<void> processBatch() async {\n    if (_isRunning) return;\n    _isRunning = true;\n    notifyListeners();\n\n    for (final item in _items.where((i) => i.status == BatchStatus.queued)) {\n      await _processOne(item);\n    }\n\n    _isRunning = false;\n    notifyListeners();\n  }\n\n  Future<void> _processOne(BatchItem item) async {\n    item.status = BatchStatus.processing;\n    notifyListeners();\n\n    try {\n      final edited = await _processor.autoEdit(item.sourceFile);\n      final productId = await _api.createProduct(\n        templateId: item.productTemplateId,\n        imageBytes: edited,\n      );\n      item\n        ..status = BatchStatus.done\n        ..printifyProductId = productId;\n    } catch (e) {\n      item\n        ..status = BatchStatus.failed\n        ..error = e.toString();\n    }\n    notifyListeners();\n  }\n\n  Future<void> retryFailed() async {\n    final failed = _items.where((i) => i.status == BatchStatus.failed);\n    for (final item in failed) {\n      item.status = BatchStatus.queued;\n    }\n    notifyListeners();\n    await processBatch();\n  }\n}\n\nenum BatchStatus { queued, processing, done, failed }\n\nclass BatchItem {\n  BatchItem({\n    required this.sourceFile,\n    required this.productTemplateId,\n    required this.status,\n  });\n\n  final File sourceFile;\n  final String productTemplateId;\n  BatchStatus status;\n  String? printifyProductId;\n  String? error;\n}\n"
+  },
+
+  podstudio_api: {
+    name:"printify_api_client.dart", lang:"Dart", hl:"dart", bc:"projects \u203a printify_api_client.dart",
+    tabColor:"#E9CA8E",
+    outline:["PrintifyApiClient", "createProduct", "uploadImage", "_withRetry"],
+    code:"/// Thin wrapper around the Printify REST API. Every write call goes through\n/// _withRetry because Printify's upload endpoint intermittently 502s under\n/// load \u2014 retrying silently here beats surfacing a scary error for what is\n/// usually just a transient blip.\nclass PrintifyApiClient {\n  PrintifyApiClient({required this.shopId, required this.apiToken});\n\n  final String shopId;\n  final String apiToken;\n  static const _base = 'https://api.printify.com/v1';\n\n  Future<String> createProduct({\n    required String templateId,\n    required Uint8List imageBytes,\n  }) async {\n    final imageId = await uploadImage(imageBytes);\n\n    final response = await _withRetry(() => http.post(\n      Uri.parse('$_base/shops/$shopId/products.json'),\n      headers: _headers,\n      body: jsonEncode({\n        'blueprint_id': templateId,\n        'print_areas': [\n          {'placeholder': 'front', 'image_id': imageId}\n        ],\n      }),\n    ));\n\n    final body = jsonDecode(response.body) as Map<String, dynamic>;\n    return body['id'] as String;\n  }\n\n  Future<String> uploadImage(Uint8List bytes) async {\n    final response = await _withRetry(() => http.post(\n      Uri.parse('$_base/uploads/images.json'),\n      headers: _headers,\n      body: jsonEncode({\n        'file_name': 'batch_${DateTime.now().millisecondsSinceEpoch}.png',\n        'contents': base64Encode(bytes),\n      }),\n    ));\n\n    final body = jsonDecode(response.body) as Map<String, dynamic>;\n    return body['id'] as String;\n  }\n\n  Map<String, String> get _headers => {\n    'Authorization': 'Bearer $apiToken',\n    'Content-Type': 'application/json',\n  };\n\n  Future<http.Response> _withRetry(\n    Future<http.Response> Function() request, {\n    int maxAttempts = 3,\n  }) async {\n    for (var attempt = 1; attempt <= maxAttempts; attempt++) {\n      final response = await request();\n      if (response.statusCode < 500) return response;\n      if (attempt == maxAttempts) return response;\n      await Future.delayed(Duration(milliseconds: 400 * attempt));\n    }\n    throw StateError('unreachable');\n  }\n}\n"
+  },
+
+  podstudio_processor: {
+    name:"image_batch_processor.dart", lang:"Dart", hl:"dart", bc:"projects \u203a image_batch_processor.dart",
+    tabColor:"#E9CA8E",
+    outline:["ImageBatchProcessor", "autoEdit", "_cropToSquare", "_upscaleIfNeeded"],
+    code:"/// Applies the same cleanup pass to every image in a batch before it goes\n/// to Printify: crop to the product template's aspect ratio, upscale if the\n/// source is under the minimum print DPI, and flatten transparency onto a\n/// white background (Printify rejects raw alpha channels on some blueprints).\nclass ImageBatchProcessor {\n  static const _minPrintWidth = 1800;\n\n  Future<Uint8List> autoEdit(File source) async {\n    final bytes = await source.readAsBytes();\n    var image = img.decodeImage(bytes);\n    if (image == null) {\n      throw FormatException('Unsupported image format: ${source.path}');\n    }\n\n    image = _flattenTransparency(image);\n    image = _cropToSquare(image);\n    image = _upscaleIfNeeded(image);\n\n    return Uint8List.fromList(img.encodePng(image));\n  }\n\n  img.Image _flattenTransparency(img.Image image) {\n    if (!image.hasAlpha) return image;\n\n    final background = img.Image(width: image.width, height: image.height);\n    img.fill(background, color: img.ColorRgb8(255, 255, 255));\n    img.compositeImage(background, image);\n    return background;\n  }\n\n  img.Image _cropToSquare(img.Image image) {\n    final size = image.width < image.height ? image.width : image.height;\n    final x = (image.width - size) ~/ 2;\n    final y = (image.height - size) ~/ 2;\n    return img.copyCrop(image, x: x, y: y, width: size, height: size);\n  }\n\n  img.Image _upscaleIfNeeded(img.Image image) {\n    if (image.width >= _minPrintWidth) return image;\n    final scale = _minPrintWidth / image.width;\n    return img.copyResize(\n      image,\n      width: _minPrintWidth,\n      height: (image.height * scale).round(),\n      interpolation: img.Interpolation.cubic,\n    );\n  }\n}\n"
   },
 };
 
@@ -3693,6 +3761,42 @@ let ideWindowed = false;
 })();
 
 // ═══════════════════════════════════════════════════════
+// WELCOME NOTIFICATION (Windows 11 style, Stage 1 only)
+// ═══════════════════════════════════════════════════════
+(function welcomeNotification() {
+  const notif = document.getElementById('winNotif');
+  if (!notif) return;
+  const closeBtn = document.getElementById('winNotifClose');
+  const dismissBtn = document.getElementById('winNotifDismiss');
+  const openSimpleBtn = document.getElementById('winNotifOpenSimple');
+  const bell = document.getElementById('tbNotifBell');
+
+  let autoHideTimer = null;
+
+  function show() {
+    notif.classList.add('on');
+    clearTimeout(autoHideTimer);
+    autoHideTimer = setTimeout(hide, 11000);
+  }
+  function hide() {
+    notif.classList.remove('on');
+    clearTimeout(autoHideTimer);
+  }
+
+  // First appearance — give the desktop a moment to breathe before it pops up.
+  setTimeout(show, 2200);
+
+  if (closeBtn) closeBtn.addEventListener('click', hide);
+  if (dismissBtn) dismissBtn.addEventListener('click', hide);
+  if (openSimpleBtn) openSimpleBtn.addEventListener('click', () => {
+    window.open('Portfolio.html', '_blank');
+    hide();
+  });
+  // Bell icon in the taskbar brings it back if it was dismissed/auto-hidden.
+  if (bell) bell.addEventListener('click', show);
+})();
+
+// ═══════════════════════════════════════════════════════
 // RESIZABLE PANELS (Explorer / Simulator / Terminal)
 // ═══════════════════════════════════════════════════════
 function makeResizable(handle, target, axis, opts) {
@@ -3775,6 +3879,35 @@ makeResizable(document.getElementById('resizeTerminal'), document.querySelector(
 })();
 
 // ═══════════════════════════════════════════════════════
+// LIGHT / DARK THEME TOGGLE
+// ═══════════════════════════════════════════════════════
+(function themeToggle() {
+  const ide = document.getElementById('ideApp');
+  const btn = document.getElementById('themeToggleTop');
+  if (!ide || !btn) return;
+
+  const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>';
+  const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
+
+  function applyTheme(isLight) {
+    ide.classList.toggle('light', isLight);
+    btn.innerHTML = isLight ? moonIcon : sunIcon;
+    btn.title = isLight ? 'Switch to dark theme' : 'Switch to light theme';
+  }
+
+  // restore saved preference, default to dark
+  let saved = null;
+  try { saved = localStorage.getItem('dgIdeTheme'); } catch (_) {}
+  applyTheme(saved === 'light');
+
+  window.toggleTheme = function toggleTheme() {
+    const isLight = !ide.classList.contains('light');
+    applyTheme(isLight);
+    try { localStorage.setItem('dgIdeTheme', isLight ? 'light' : 'dark'); } catch (_) {}
+  };
+})();
+
+// ═══════════════════════════════════════════════════════
 // HELP / TIPS MODAL
 // ═══════════════════════════════════════════════════════
 (function helpModal() {
@@ -3790,6 +3923,33 @@ makeResizable(document.getElementById('resizeTerminal'), document.querySelector(
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && overlay.classList.contains('on')) closeHelp();
+  });
+
+  // Clicking a help row spotlights the real toolbar element(s) it describes,
+  // instead of leaving the person to just read about it.
+  overlay.querySelectorAll('.help-row[data-target]').forEach(row => {
+    row.addEventListener('click', () => {
+      const selectors = row.dataset.target.split(',');
+      const targets = selectors
+        .map(sel => document.querySelector(sel.trim()))
+        .filter(Boolean);
+      if (!targets.length) return;
+
+      closeHelp();
+
+      setTimeout(() => {
+        targets.forEach(el => {
+          el.classList.remove('tour-highlight');
+          // restart the animation even if it's already been triggered once
+          void el.offsetWidth;
+          el.classList.add('tour-highlight');
+        });
+        targets[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          targets.forEach(el => el.classList.remove('tour-highlight'));
+        }, 3200);
+      }, 180);
+    });
   });
 })();
 </script>
